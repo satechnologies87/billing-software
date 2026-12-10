@@ -1,5 +1,6 @@
 import React from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { logoutUser } from '../services/authService';
 import {
   LayoutDashboard,
   Users,
@@ -11,6 +12,7 @@ import {
   Receipt,
   FileBarChart,
   Settings,
+  LogOutIcon,
   ShieldCheck,
   Plus,
   Warehouse,
@@ -50,6 +52,11 @@ export default function Sidebar({ isOpen, onClose }) {
         ? 'bg-[#303F79] text-white font-semibold'
         : 'text-slate-400 hover:text-white hover:bg-[#1b2645]'
     }`;
+
+  const handleLogout = () => {
+    logoutUser();
+    navigate("/login", { replace: true });
+    };
 
   return (
     <>
@@ -326,6 +333,13 @@ export default function Sidebar({ isOpen, onClose }) {
           >
             <Settings className="w-4 h-4 text-slate-400 shrink-0" />
             <span>Settings</span>
+          </button>
+          <button
+            onClick={handleLogout} 
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-[#16203a] hover:text-white transition-colors"
+          >
+            <LogOutIcon className="w-4 h-4 text-slate-400 shrink-0" />
+            <span>LogOut</span>
           </button>
 
           <div className="flex items-center justify-between px-3 pt-2 text-[11px] text-slate-500 border-t border-[#16203a]">
