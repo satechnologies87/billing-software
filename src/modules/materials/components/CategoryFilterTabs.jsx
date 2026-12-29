@@ -15,7 +15,7 @@ export default function CategoryFilterTabs({
     }`;
 
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1">
+    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
       <button
         type="button"
         onClick={() => onSelect("")}

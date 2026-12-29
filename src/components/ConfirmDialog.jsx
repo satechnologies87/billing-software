@@ -26,18 +26,18 @@ export default function ConfirmDialog({
           </div>
         </div>
 
-        <div className="bg-gray-50 px-5 py-3.5 border-t border-gray-100 flex justify-end gap-3">
+        <div className="bg-gray-50 px-5 py-3.5 border-t border-gray-100 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors"
+            className="w-full sm:w-auto px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors"
           >
             {cancelText}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors ${
+            className={`w-full sm:w-auto px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors ${
               isDestructive
                 ? 'bg-rose-600 hover:bg-rose-700'
                 : 'bg-[#4F3DE0] hover:bg-[#4332ca]'

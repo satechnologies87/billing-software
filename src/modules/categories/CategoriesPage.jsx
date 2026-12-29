@@ -86,7 +86,8 @@ export default function CategoriesPage() {
       />
 
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-        <table className="w-full text-left text-xs">
+        <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs whitespace-nowrap">
           <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
             <tr>
               <th className="py-3 px-4">Category Name</th>
@@ -127,6 +128,7 @@ export default function CategoriesPage() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Add / Edit Category Modal */}

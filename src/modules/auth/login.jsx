@@ -35,7 +35,7 @@ function Login() {
     };
 
     return (
-        <div className="min-h-screen flex bg-slate-50 font-sans">
+        <div className="min-h-dvh flex bg-slate-50 font-sans">
             {/* Brand panel (same dark navy as the dashboard sidebar) */}
             <aside className="hidden lg:flex lg:w-[45%] flex-col justify-between bg-[#0b1120] p-12 text-white">
                 <div className="flex items-center gap-3">

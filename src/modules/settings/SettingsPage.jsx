@@ -49,10 +49,10 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-6 max-w-4xl space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Settings</h1>
+        <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-500">
           Account profile, workspace libraries, and connection status
         </p>
       </div>

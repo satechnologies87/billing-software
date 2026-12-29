@@ -18,21 +18,23 @@ export default function ProjectSwitcher({ onCreateProject }) {
   }, []);
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className="relative w-full sm:w-auto" ref={containerRef}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+        className="flex w-full sm:w-auto items-center justify-between sm:justify-start gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
       >
-        <Layers className="h-4 w-4 text-indigo-600" />
-        <span className="max-w-[180px] truncate">
-          {activeProject ? activeProject.name : "All projects overview"}
+        <span className="flex items-center gap-2 min-w-0">
+          <Layers className="h-4 w-4 shrink-0 text-indigo-600" />
+          <span className="truncate sm:max-w-[180px]">
+            {activeProject ? activeProject.name : "All projects overview"}
+          </span>
         </span>
-        <ChevronDown className="h-4 w-4 text-slate-400" />
+        <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" />
       </button>
 
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-72 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
+        <div className="absolute left-0 sm:left-auto sm:right-0 z-40 mt-2 w-full sm:w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
           <button
             type="button"
             onClick={() => {

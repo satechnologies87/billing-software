@@ -81,12 +81,12 @@ export default function AttendancePage() {
   };
 
   return (
-    <div className="p-6 pb-24 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 pb-28 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Header & Date Control */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Attendance</h1>
-          <p className="mt-1 text-sm text-slate-500">
+      <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Attendance</h1>
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-500 truncate">
             {project ? project.name : "Daily attendance"}
           </p>
         </div>
@@ -101,13 +101,13 @@ export default function AttendancePage() {
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div className="relative flex items-center">
+          <div className="relative flex items-center flex-1 sm:flex-none min-w-[140px]">
             <Calendar className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
             <input
               type="date"
               value={date}
               onChange={(e) => requestDateChange(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-1.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 py-1.5 text-sm font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
             />
           </div>
 
@@ -128,7 +128,7 @@ export default function AttendancePage() {
             Today
           </button>
 
-          <span className="ml-1 text-sm font-medium text-slate-600">
+          <span className="text-xs sm:text-sm font-medium text-slate-600">
             {getWeekday(date)}
           </span>
           {isFuture && (
@@ -252,87 +252,150 @@ export default function AttendancePage() {
             No workers in {selectedDeptName}.
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                <tr>
-                  <th className="px-4 py-3">Worker</th>
-                  <th className="px-4 py-3">Department</th>
-                  <th className="px-4 py-3 text-right">Day Rate</th>
-                  <th className="px-4 py-3 text-right">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredSheet.map((row) => {
-                  const st = marks[row.assignment];
-                  return (
-                    <tr key={row.assignment} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-medium text-slate-900">
-                        {row.name}
-                      </td>
-                      <td className="px-4 py-3 text-slate-600">
-                        {row.department_name || "Other"}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right text-slate-700">
-                        {inr(row.day_rate)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-right">
-                        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
-                          <button
-                            type="button"
-                            onClick={() => setStatus(row.assignment, "present")}
-                            className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                              st === "present"
-                                ? "bg-emerald-600 text-white shadow-sm"
-                                : "text-slate-600 hover:text-slate-900"
-                            }`}
-                          >
-                            Present
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setStatus(row.assignment, "half_day")}
-                            className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                              st === "half_day"
-                                ? "bg-amber-500 text-white shadow-sm"
-                                : "text-slate-600 hover:text-slate-900"
-                            }`}
-                          >
-                            Half day
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setStatus(row.assignment, "absent")}
-                            className={`rounded-md px-3 py-1 text-xs font-medium transition ${
-                              st === "absent"
-                                ? "bg-rose-600 text-white shadow-sm"
-                                : "text-slate-600 hover:text-slate-900"
-                            }`}
-                          >
-                            Absent
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {/* Mobile Touch Cards */}
+            <div className="md:hidden divide-y divide-slate-100">
+              {filteredSheet.map((row) => {
+                const st = marks[row.assignment];
+                return (
+                  <div key={row.assignment} className="p-4 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-slate-900 truncate">
+                          {row.name}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {row.department_name || "Other"}
+                        </p>
+                      </div>
+                      <span className="text-xs font-semibold text-slate-700 shrink-0">
+                        {inr(row.day_rate)}/day
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+                      <button
+                        type="button"
+                        onClick={() => setStatus(row.assignment, "present")}
+                        className={`rounded-md py-2 text-xs font-medium transition ${
+                          st === "present"
+                            ? "bg-emerald-600 text-white shadow-sm"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Present
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStatus(row.assignment, "half_day")}
+                        className={`rounded-md py-2 text-xs font-medium transition ${
+                          st === "half_day"
+                            ? "bg-amber-500 text-white shadow-sm"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Half day
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStatus(row.assignment, "absent")}
+                        className={`rounded-md py-2 text-xs font-medium transition ${
+                          st === "absent"
+                            ? "bg-rose-600 text-white shadow-sm"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Absent
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <tr>
+                    <th className="px-4 py-3">Worker</th>
+                    <th className="px-4 py-3">Department</th>
+                    <th className="px-4 py-3 text-right">Day Rate</th>
+                    <th className="px-4 py-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredSheet.map((row) => {
+                    const st = marks[row.assignment];
+                    return (
+                      <tr key={row.assignment} className="hover:bg-slate-50">
+                        <td className="px-4 py-3 font-medium text-slate-900">
+                          {row.name}
+                        </td>
+                        <td className="px-4 py-3 text-slate-600">
+                          {row.department_name || "Other"}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right text-slate-700">
+                          {inr(row.day_rate)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                            <button
+                              type="button"
+                              onClick={() => setStatus(row.assignment, "present")}
+                              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                                st === "present"
+                                  ? "bg-emerald-600 text-white shadow-sm"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              Present
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setStatus(row.assignment, "half_day")}
+                              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                                st === "half_day"
+                                  ? "bg-amber-500 text-white shadow-sm"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              Half day
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setStatus(row.assignment, "absent")}
+                              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                                st === "absent"
+                                  ? "bg-rose-600 text-white shadow-sm"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              Absent
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
       {/* Sticky Bottom Save Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 px-6 py-3 backdrop-blur lg:left-76">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-slate-600">
+      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-200 bg-white/95 px-4 sm:px-6 py-3 backdrop-blur lg:left-64 xl:left-72">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <span className="text-xs sm:text-sm font-medium text-slate-600 truncate">
             {dirty ? `${dirtyCount} unsaved changes` : "All changes saved"}
           </span>
           <button
             type="button"
             disabled={!dirty || saving}
             onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Check className="h-4 w-4" />
             <span>{saving ? "Saving..." : "Save attendance"}</span>

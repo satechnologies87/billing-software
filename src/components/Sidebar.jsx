@@ -74,7 +74,7 @@ export default function Sidebar({ isOpen, onClose }) {
       {isOpen && <div onClick={onClose} className="fixed inset-0 z-40 bg-black/60 lg:hidden backdrop-blur-xs" />}
 
       <aside
-        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-72 lg:w-76 bg-[#0D1629] text-slate-200 flex flex-col border-r border-[#1e2a4a] transition-transform duration-200 ease-in-out shrink-0 select-none ${
+        className={`fixed lg:static top-0 bottom-0 left-0 z-50 w-[82vw] max-w-[288px] lg:w-64 xl:w-72 bg-[#0D1629] text-slate-200 flex flex-col border-r border-[#1e2a4a] transition-transform duration-200 ease-in-out shrink-0 select-none ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >

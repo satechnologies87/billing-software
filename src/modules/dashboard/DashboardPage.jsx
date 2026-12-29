@@ -80,26 +80,26 @@ export default function DashboardPage() {
   const totalSpent = projects.reduce((sum, p) => sum + (p.spent || 0), 0);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+      <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 truncate">
             {activeProject ? activeProject.name : "Dashboard"}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-500 truncate">
             {activeProject
               ? activeProject.address || "Project overview & live site metrics"
               : "Overview of all construction projects"}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <ProjectSwitcher onCreateProject={() => setCreating(true)} />
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
           >
             <Plus className="h-4 w-4" />
             <span>Create Project</span>
@@ -133,37 +133,37 @@ export default function DashboardPage() {
       ) : !activeProject ? (
         /* All Projects Overview */
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Total Projects</span>
-                <FolderKanban className="h-5 w-5 text-indigo-600" />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Total Projects</span>
+                <FolderKanban className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">{totalProjects}</p>
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">{totalProjects}</p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Active Projects</span>
-                <Building2 className="h-5 w-5 text-emerald-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Active Projects</span>
+                <Building2 className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">{activeCount}</p>
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">{activeCount}</p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Labourers on Site</span>
-                <Users className="h-5 w-5 text-amber-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Labourers</span>
+                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">{totalLabourers}</p>
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">{totalLabourers}</p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Total Spent</span>
-                <IndianRupee className="h-5 w-5 text-indigo-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Total Spent</span>
+                <IndianRupee className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">{formatINR(totalSpent)}</p>
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900 truncate">{formatINR(totalSpent)}</p>
             </div>
           </div>
 
@@ -281,59 +281,59 @@ export default function DashboardPage() {
           </div>
 
           {/* KPI Cards */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Budget</span>
-                <IndianRupee className="h-5 w-5 text-indigo-600" />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Budget</span>
+                <IndianRupee className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900 truncate">
                 {formatINR(activeProject.budget)}
               </p>
               {activeProject.budget > 0 && (
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-[11px] sm:text-xs text-slate-500">
                   {Math.round((activeProject.spent / activeProject.budget) * 100)}% utilized
                 </p>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Total Spent</span>
-                <IndianRupee className="h-5 w-5 text-emerald-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Total Spent</span>
+                <IndianRupee className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900 truncate">
                 {formatINR(activeProject.spent)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Materials {formatINR(activeProject.materialSpent)} • Wages{" "}
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500 truncate">
+                Mat {formatINR(activeProject.materialSpent)} • Wages{" "}
                 {formatINR(activeProject.wageSpent)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Active Labourers</span>
-                <Users className="h-5 w-5 text-amber-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Labourers</span>
+                <Users className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">
                 {workerSummary?.workers ?? activeProject.labourers ?? 0}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500 truncate">
                 Dues: {formatINR(workerSummary?.total_due || 0)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Pending Orders</span>
-                <Clock className="h-5 w-5 text-teal-600" />
+            <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Pending Orders</span>
+                <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-teal-600 shrink-0" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">
                 {pendingOrdersCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                {materialSummary?.entries ?? 0} total material entries
+              <p className="mt-1 text-[11px] sm:text-xs text-slate-500 truncate">
+                {materialSummary?.entries ?? 0} total entries
               </p>
             </div>
           </div>
