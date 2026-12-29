@@ -26,7 +26,7 @@ const writeStoredProjectId = (id) => {
 };
 
 export function ProjectProvider({ children }) {
-  const { projects, loading, error, reload, create } = useProjectsApi();
+  const { projects, loading, error, reload, create, update, remove } = useProjectsApi();
   const [selectedId, setSelectedId] = useState(() => readStoredProjectId());
 
   const selectProject = useCallback((projectOrId) => {
@@ -47,6 +47,23 @@ export function ProjectProvider({ children }) {
     [create, selectProject]
   );
 
+  const updateProject = useCallback(
+    async (id, form) => {
+      return await update(id, form);
+    },
+    [update]
+  );
+
+  const deleteProject = useCallback(
+    async (id) => {
+      await remove(id);
+      if (String(selectedId) === String(id)) {
+        selectProject(null);
+      }
+    },
+    [remove, selectedId, selectProject]
+  );
+
   const activeProject = useMemo(
     () => projects.find((p) => String(p.id) === String(selectedId)) || null,
     [projects, selectedId]
@@ -58,11 +75,23 @@ export function ProjectProvider({ children }) {
       activeProject,
       selectProject,
       addProject,
+      updateProject,
+      deleteProject,
       reload,
       loading,
       error,
     }),
-    [projects, activeProject, selectProject, addProject, reload, loading, error]
+    [
+      projects,
+      activeProject,
+      selectProject,
+      addProject,
+      updateProject,
+      deleteProject,
+      reload,
+      loading,
+      error,
+    ]
   );
 
   return <ProjectContext.Provider value={value}>{children}</ProjectContext.Provider>;

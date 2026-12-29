@@ -6,7 +6,7 @@ import CreateProjectModal from "../modules/projects/CreateProjectModal";
 import {
   LayoutDashboard, FolderKanban, Box, ChevronDown, ChevronRight, Settings,
   LogOutIcon, ShieldCheck, Plus, Warehouse, Tags, Scale, X, Lock, Building2,
-  HardHat, Users, CalendarCheck, Wallet, Truck, Package, Store, FileText,
+  HardHat, Users, CalendarCheck, Wallet, Truck, Package, Store, FileText, BookOpen,
 } from "lucide-react";
 
 // Shown only after a project is selected.
@@ -24,8 +24,8 @@ const PROJECT_MODULES = [
     key: "procurement", title: "Procurement", icon: Truck, color: "text-teal-400",
     links: [
       { to: "materials", label: "Materials", icon: Package },
+      { to: "purchase-orders", label: "Orders & Delivery", icon: FileText },
       { to: "suppliers", label: "Suppliers", icon: Store },
-      { to: "purchase-orders", label: "Purchase Orders", icon: FileText },
     ],
   },
 ];
@@ -37,6 +37,14 @@ export default function Sidebar({ isOpen, onClose }) {
   const [creating, setCreating] = React.useState(false);
   const [itemsOpen, setItemsOpen] = React.useState(false);
   const [openGroups, setOpenGroups] = React.useState({ labour: true, procurement: true });
+
+  const currentUser = React.useMemo(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  }, []);
 
   const onItemRoute = ["item", "godown", "categor", "unit"].some((p) =>
     location.pathname.startsWith(`/app/home/${p}`)
@@ -73,11 +81,17 @@ export default function Sidebar({ isOpen, onClose }) {
         {/* Business profile */}
         <div className="p-4 border-b border-[#1b2542] flex items-center justify-between">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full bg-amber-500 text-slate-900 font-bold flex items-center justify-center text-base shrink-0 shadow-inner">B</div>
+            <div className="w-10 h-10 rounded-full bg-amber-500 text-slate-900 font-bold flex items-center justify-center text-base shrink-0 shadow-inner">
+              {(currentUser?.username || "B").charAt(0).toUpperCase()}
+            </div>
             <div className="min-w-0">
               <span className="font-semibold text-white text-sm truncate block">My Billing App</span>
-              <div className="text-xs text-slate-400 truncate">bsdfhgjhklk</div>
-              <div className="text-[11px] text-slate-500 font-mono">9961292492</div>
+              <div className="text-xs text-slate-400 truncate">
+                {currentUser?.username || "Contractor Account"}
+              </div>
+              {currentUser?.email && (
+                <div className="text-[11px] text-slate-500 truncate">{currentUser.email}</div>
+              )}
             </div>
           </div>
           <button onClick={onClose} className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1b2645]">
@@ -104,6 +118,12 @@ export default function Sidebar({ isOpen, onClose }) {
               </NavLink>
               <NavLink to="/app/projects" end onClick={onClose} className={({ isActive }) => navItemClass(isActive)}>
                 <FolderKanban className="w-4 h-4 text-emerald-400 shrink-0" /><span>Projects</span>
+              </NavLink>
+              <NavLink to="/app/materials/catalog" onClick={onClose} className={({ isActive }) => navItemClass(isActive)}>
+                <BookOpen className="w-4 h-4 text-teal-400 shrink-0" /><span>Material Catalog</span>
+              </NavLink>
+              <NavLink to="/app/suppliers" onClick={onClose} className={({ isActive }) => navItemClass(isActive)}>
+                <Store className="w-4 h-4 text-sky-400 shrink-0" /><span>Suppliers</span>
               </NavLink>
 
               {/* Items / inventory, existing pages kept as they were */}

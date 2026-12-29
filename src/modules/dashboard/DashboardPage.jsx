@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   Plus,
   Building2,
@@ -10,11 +11,18 @@ import {
   ExternalLink,
   AlertCircle,
   RefreshCw,
-  FileText,
+  Package,
+  Clock,
+  CalendarCheck,
+  Wallet,
+  ArrowRight,
 } from "lucide-react";
 import { useProjects } from "../../context/ProjectContext";
 import ProjectSwitcher from "../../components/ProjectSwitcher";
 import CreateProjectModal from "../projects/CreateProjectModal";
+import { adminApi } from "../../services/adminApi";
+import { getCategoryBarClass } from "../materials/constants";
+import { formatQty } from "../../utils/format";
 
 const formatINR = (amount) =>
   new Intl.NumberFormat("en-IN", {
@@ -23,19 +31,48 @@ const formatINR = (amount) =>
     maximumFractionDigits: 0,
   }).format(Number(amount) || 0);
 
-const WEEKLY_SPEND = [
-  { day: "Mon", value: 35 },
-  { day: "Tue", value: 58 },
-  { day: "Wed", value: 42 },
-  { day: "Thu", value: 76 },
-  { day: "Fri", value: 64 },
-  { day: "Sat", value: 49 },
-  { day: "Sun", value: 25 },
-];
-
 export default function DashboardPage() {
   const { projects, activeProject, selectProject, reload, loading, error } = useProjects();
   const [creating, setCreating] = useState(false);
+
+  const [materialSummary, setMaterialSummary] = useState(null);
+  const [workerSummary, setWorkerSummary] = useState(null);
+  const [pendingOrdersCount, setPendingOrdersCount] = useState(0);
+  const [metricsLoading, setMetricsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!activeProject?.id) {
+      setMaterialSummary(null);
+      setWorkerSummary(null);
+      setPendingOrdersCount(0);
+      return;
+    }
+
+    let cancelled = false;
+    setMetricsLoading(true);
+    Promise.all([
+      adminApi.getProjectMaterialSummary(activeProject.id).catch(() => null),
+      adminApi.getWorkerSummary(activeProject.id).catch(() => null),
+      adminApi
+        .getProjectMaterials(activeProject.id, { status: "ordered" })
+        .then((list) => list?.length || 0)
+        .catch(() => 0),
+    ])
+      .then(([matSum, workSum, orderedCount]) => {
+        if (!cancelled) {
+          setMaterialSummary(matSum);
+          setWorkerSummary(workSum);
+          setPendingOrdersCount(orderedCount);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setMetricsLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProject?.id]);
 
   const totalProjects = projects.length;
   const activeCount = projects.filter((p) => p.status === "Active").length;
@@ -52,7 +89,7 @@ export default function DashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             {activeProject
-              ? activeProject.address || "Project overview & site metrics"
+              ? activeProject.address || "Project overview & live site metrics"
               : "Overview of all construction projects"}
           </p>
         </div>
@@ -135,7 +172,7 @@ export default function DashboardPage() {
               <Building2 className="mx-auto h-10 w-10 text-slate-400" />
               <h2 className="mt-3 text-base font-semibold text-slate-900">No projects yet</h2>
               <p className="mt-1 text-sm text-slate-500">
-                Create your first construction project to start tracking labourers and procurement.
+                Create your first construction project to start tracking labourers and materials.
               </p>
               <button
                 type="button"
@@ -182,6 +219,10 @@ export default function DashboardPage() {
                           style={{ width: `${pct}%` }}
                         />
                       </div>
+                      <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Wages: {formatINR(project.wageSpent)}</span>
+                        <span>Materials: {formatINR(project.materialSpent)}</span>
+                      </div>
                     </div>
                   </button>
                 );
@@ -192,6 +233,54 @@ export default function DashboardPage() {
       ) : (
         /* Selected Project View */
         <>
+          {/* Quick Actions */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Link
+              to={`/app/projects/${activeProject.id}/materials`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs hover:border-teal-300 hover:bg-teal-50/40 transition"
+            >
+              <span className="flex items-center gap-2">
+                <Package className="h-4 w-4 text-teal-600" />
+                <span>Materials</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-400" />
+            </Link>
+
+            <Link
+              to={`/app/projects/${activeProject.id}/purchase-orders`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs hover:border-indigo-300 hover:bg-indigo-50/40 transition"
+            >
+              <span className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-amber-600" />
+                <span>Orders</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-400" />
+            </Link>
+
+            <Link
+              to={`/app/projects/${activeProject.id}/attendance`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs hover:border-amber-300 hover:bg-amber-50/40 transition"
+            >
+              <span className="flex items-center gap-2">
+                <CalendarCheck className="h-4 w-4 text-indigo-600" />
+                <span>Attendance</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-400" />
+            </Link>
+
+            <Link
+              to={`/app/projects/${activeProject.id}/wages`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs hover:border-emerald-300 hover:bg-emerald-50/40 transition"
+            >
+              <span className="flex items-center gap-2">
+                <Wallet className="h-4 w-4 text-emerald-600" />
+                <span>Wages</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-slate-400" />
+            </Link>
+          </div>
+
+          {/* KPI Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
@@ -201,55 +290,153 @@ export default function DashboardPage() {
               <p className="mt-2 text-2xl font-bold text-slate-900">
                 {formatINR(activeProject.budget)}
               </p>
+              {activeProject.budget > 0 && (
+                <p className="mt-1 text-xs text-slate-500">
+                  {Math.round((activeProject.spent / activeProject.budget) * 100)}% utilized
+                </p>
+              )}
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Spent</span>
+                <span className="text-sm font-medium text-slate-500">Total Spent</span>
                 <IndianRupee className="h-5 w-5 text-emerald-600" />
               </div>
               <p className="mt-2 text-2xl font-bold text-slate-900">
                 {formatINR(activeProject.spent)}
               </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Labourers Today</span>
-                <Users className="h-5 w-5 text-amber-600" />
-              </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
-                {activeProject.labourers || 0}
+              <p className="mt-1 text-xs text-slate-500">
+                Materials {formatINR(activeProject.materialSpent)} • Wages{" "}
+                {formatINR(activeProject.wageSpent)}
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">Pending POs</span>
-                <FileText className="h-5 w-5 text-slate-500" />
+                <span className="text-sm font-medium text-slate-500">Active Labourers</span>
+                <Users className="h-5 w-5 text-amber-600" />
               </div>
-              <p className="mt-2 text-2xl font-bold text-slate-900">0</p>
+              <p className="mt-2 text-2xl font-bold text-slate-900">
+                {workerSummary?.workers ?? activeProject.labourers ?? 0}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Dues: {formatINR(workerSummary?.total_due || 0)}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-slate-500">Pending Orders</span>
+                <Clock className="h-5 w-5 text-teal-600" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-slate-900">
+                {pendingOrdersCount}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                {materialSummary?.entries ?? 0} total material entries
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {/* Dummy Weekly Spend Bar Chart */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
-              <h2 className="text-base font-semibold text-slate-900">Weekly Spend</h2>
-              <p className="text-xs text-slate-500">Sample daily expenditure trend</p>
-              <div className="mt-6 flex h-48 items-end justify-between gap-3">
-                {WEEKLY_SPEND.map((item) => (
-                  <div key={item.day} className="flex flex-1 flex-col items-center gap-2">
-                    <div className="w-full max-w-[40px] rounded-t-md bg-indigo-100 flex items-end h-36">
-                      <div
-                        className="w-full rounded-t-md bg-indigo-600 transition-all"
-                        style={{ height: `${item.value}%` }}
-                      />
-                    </div>
-                    <span className="text-xs font-medium text-slate-500">{item.day}</span>
-                  </div>
-                ))}
+            {/* Live Material Spend Breakdown */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2 space-y-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Material Spend Breakdown
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Live totals by category from project material entries
+                  </p>
+                </div>
+                <Link
+                  to={`/app/projects/${activeProject.id}/materials`}
+                  className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+                >
+                  View all entries →
+                </Link>
               </div>
+
+              {metricsLoading ? (
+                <div className="py-10 text-center text-sm text-slate-400">
+                  Loading material metrics...
+                </div>
+              ) : !materialSummary || materialSummary.entries === 0 ? (
+                <div className="rounded-lg border border-dashed border-slate-200 p-8 text-center">
+                  <Package className="mx-auto h-8 w-8 text-slate-300" />
+                  <p className="mt-2 text-sm font-medium text-slate-700">
+                    No material entries recorded for this project yet
+                  </p>
+                  <Link
+                    to={`/app/projects/${activeProject.id}/materials`}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add Material Entry</span>
+                  </Link>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                  {/* Categories */}
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      By Category
+                    </p>
+                    {materialSummary.by_category.map((row) => {
+                      const pct =
+                        materialSummary.total_amount > 0
+                          ? Math.round((row.total / materialSummary.total_amount) * 100)
+                          : 0;
+                      return (
+                        <div key={row.categoryName}>
+                          <div className="flex items-center justify-between text-xs mb-1">
+                            <span className="font-medium text-slate-700">
+                              {row.categoryName}
+                            </span>
+                            <span className="font-semibold text-slate-900">
+                              {formatINR(row.total)} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div
+                              className={`h-full rounded-full ${getCategoryBarClass(row.categoryName)}`}
+                              style={{ width: `${Math.max(pct, 4)}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Top Materials */}
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      Top Materials
+                    </p>
+                    <div className="divide-y divide-slate-100">
+                      {materialSummary.by_material.slice(0, 5).map((m) => (
+                        <div
+                          key={`${m.materialName}-${m.unitShort}`}
+                          className="flex items-center justify-between py-2 text-xs"
+                        >
+                          <div className="min-w-0 pr-2">
+                            <p className="font-medium text-slate-800 truncate">
+                              {m.materialName}
+                            </p>
+                            <p className="text-slate-400">
+                              {formatQty(m.totalQty, m.unitShort)}
+                            </p>
+                          </div>
+                          <span className="font-semibold text-slate-900 whitespace-nowrap">
+                            {formatINR(m.totalAmount)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Site Details Card */}

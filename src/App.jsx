@@ -10,17 +10,16 @@ import CategoriesPage from "./modules/categories/CategoriesPage";
 import UnitsPage from "./modules/units/UnitsPage";
 import GodownsPage from "./modules/godowns/GodownsPage";
 import { ToastProvider } from "./components/Toast";
-import ModulePlaceholder from "./components/ModulePlaceholder";
 import { ProjectProvider } from "./context/ProjectContext";
+import ProjectsPage from "./modules/projects/ProjectsPage";
+import SettingsPage from "./modules/settings/SettingsPage";
 import LabourersPage from "./modules/labourers/LabourersPage";
 import AttendancePage from "./modules/labourers/AttendancePage";
 import WagesPage from "./modules/labourers/WagesPage";
-
-const PROJECT_PAGES = [
-  ["materials", "Materials"],
-  ["suppliers", "Suppliers"],
-  ["purchase-orders", "Purchase Orders"],
-];
+import MaterialsPage from "./modules/materials/MaterialsPage";
+import MaterialCatalogPage from "./modules/materials/MaterialCatalogPage";
+import SuppliersPage from "./modules/materials/SuppliersPage";
+import PurchaseOrdersPage from "./modules/materials/PurchaseOrdersPage";
 
 function PublicRoute({ children }) {
   const token = sessionStorage.getItem("access");
@@ -46,35 +45,34 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-              <Route index element={<Navigate to="home" replace />} />
-              <Route path="home" element={<DashboardPage />} />
+            <Route index element={<Navigate to="home" replace />} />
 
-              {/* Existing pages, kept so nothing breaks */}
-              <Route path="home">
-                <Route index element={<DashboardPage />} />
-                <Route path="items" element={<ItemsPage />} />
-                <Route path="items/:id" element={<ItemDetailsPage />} />
-                <Route path="categories" element={<CategoriesPage />} />
-                <Route path="units" element={<UnitsPage />} />
-                <Route path="godowns" element={<GodownsPage />} />
-              </Route>
-
-              {/* Temporary pages */}
-              <Route path="projects" element={<ModulePlaceholder title="Projects" />} />
-              <Route path="settings" element={<ModulePlaceholder title="Settings" />} />
-              <Route path="projects/:projectId/labourers" element={<LabourersPage />} />
-              <Route path="projects/:projectId/attendance" element={<AttendancePage />} />
-              <Route path="projects/:projectId/wages" element={<WagesPage />} />
-              {PROJECT_PAGES.map(([path, title]) => (
-                <Route
-                  key={path}
-                  path={`projects/:projectId/${path}`}
-                  element={<ModulePlaceholder title={title} />}
-                />
-              ))}
+            {/* Existing pages, kept so nothing breaks */}
+            <Route path="home">
+              <Route index element={<DashboardPage />} />
+              <Route path="items" element={<ItemsPage />} />
+              <Route path="items/:id" element={<ItemDetailsPage />} />
+              <Route path="categories" element={<CategoriesPage />} />
+              <Route path="units" element={<UnitsPage />} />
+              <Route path="godowns" element={<GodownsPage />} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/app/home" replace />} />
+            {/* Core Global Modules */}
+            <Route path="projects" element={<ProjectsPage />} />
+            <Route path="materials/catalog" element={<MaterialCatalogPage />} />
+            <Route path="suppliers" element={<SuppliersPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+
+            {/* Project-Scoped Modules */}
+            <Route path="projects/:projectId/labourers" element={<LabourersPage />} />
+            <Route path="projects/:projectId/attendance" element={<AttendancePage />} />
+            <Route path="projects/:projectId/wages" element={<WagesPage />} />
+            <Route path="projects/:projectId/materials" element={<MaterialsPage />} />
+            <Route path="projects/:projectId/suppliers" element={<SuppliersPage />} />
+            <Route path="projects/:projectId/purchase-orders" element={<PurchaseOrdersPage />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/app/home" replace />} />
         </Routes>
       </BrowserRouter>
     </ToastProvider>
