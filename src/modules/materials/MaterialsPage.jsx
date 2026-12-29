@@ -219,25 +219,25 @@ export default function MaterialsPage() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Materials</h1>
-          <p className="mt-1 text-sm text-slate-500">
+      <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Materials</h1>
+          <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-500 truncate">
             {project
               ? `${project.name} — purchases, deliveries & site usage`
               : "Project material log & cost summary"}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <Link
             to="/app/materials/catalog"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-xs hover:bg-slate-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 shadow-xs hover:bg-slate-50"
           >
-            <BookOpen className="h-4 w-4 text-indigo-600" />
-            <span>Material Catalog</span>
+            <BookOpen className="h-4 w-4 text-indigo-600 shrink-0" />
+            <span className="truncate">Catalog</span>
           </Link>
 
           <button
@@ -246,59 +246,59 @@ export default function MaterialsPage() {
               setEditingEntry(null);
               setEntryModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 shrink-0" />
             <span>Add Entry</span>
           </button>
         </div>
       </div>
 
       {/* Summary KPI Cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">
-              {hasActiveFilters ? "Filtered Spend" : "Total Material Spend"}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">
+              {hasActiveFilters ? "Filtered Spend" : "Total Spend"}
             </span>
-            <IndianRupee className="h-5 w-5 text-indigo-600" />
+            <IndianRupee className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-600 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900 truncate">
             {inr(summary?.total_amount)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Total Entries</span>
-            <Package className="h-5 w-5 text-teal-600" />
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Total Entries</span>
+            <Package className="h-4 w-4 sm:h-5 sm:w-5 text-teal-600 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">
             {summary?.entries ?? 0}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Top Category</span>
-            <TrendingUp className="h-5 w-5 text-amber-600" />
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Top Category</span>
+            <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 shrink-0" />
           </div>
-          <p className="mt-2 text-lg font-bold text-slate-900 truncate">
+          <p className="mt-2 text-base sm:text-lg font-bold text-slate-900 truncate">
             {topCategory ? topCategory.categoryName : "—"}
           </p>
           {topCategory && (
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">
               {inr(topCategory.total)}
             </p>
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-slate-500">Unique Materials</span>
-            <Layers className="h-5 w-5 text-emerald-600" />
+        <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-medium text-slate-500 truncate">Materials</span>
+            <Layers className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 shrink-0" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-lg sm:text-2xl font-bold text-slate-900">
             {summary?.by_material?.length ?? 0}
           </p>
         </div>
@@ -408,10 +408,10 @@ export default function MaterialsPage() {
           onSelect={(val) => setFilter("category", val)}
         />
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
+        <div className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm space-y-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {/* Search */}
-            <div className="relative lg:col-span-2">
+            <div className="relative sm:col-span-2">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
@@ -426,7 +426,7 @@ export default function MaterialsPage() {
             <select
               value={filters.material}
               onChange={(e) => setFilter("material", e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
             >
               <option value="">All materials</option>
               {catalog.map((m) => (
@@ -440,7 +440,7 @@ export default function MaterialsPage() {
             <select
               value={filters.status}
               onChange={(e) => setFilter("status", e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
             >
               <option value="">All statuses</option>
               {ENTRY_STATUSES.map((s) => (
@@ -451,20 +451,20 @@ export default function MaterialsPage() {
             </select>
 
             {/* Date mode switcher */}
-            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
+            <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 sm:col-span-2 lg:col-span-1">
               <button
                 type="button"
                 onClick={() => {
                   setDateMode("range");
                   setFilter("date", "");
                 }}
-                className={`flex-1 rounded-md py-1 text-xs font-medium transition ${
+                className={`flex-1 rounded-md py-1.5 text-xs font-medium transition ${
                   dateMode === "range"
                     ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                Date Range
+                Range
               </button>
               <button
                 type="button"
@@ -472,7 +472,7 @@ export default function MaterialsPage() {
                   setDateMode("exact");
                   setFilters((p) => ({ ...p, from: "", to: "" }));
                 }}
-                className={`flex-1 rounded-md py-1 text-xs font-medium transition ${
+                className={`flex-1 rounded-md py-1.5 text-xs font-medium transition ${
                   dateMode === "exact"
                     ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -484,37 +484,39 @@ export default function MaterialsPage() {
           </div>
 
           {/* Date inputs & quick presets */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
-            <div className="flex flex-wrap items-center gap-2">
-              <Calendar className="h-4 w-4 text-slate-400 hidden sm:block" />
-              {dateMode === "exact" ? (
-                <input
-                  type="date"
-                  value={filters.date}
-                  onChange={(e) => setFilter("date", e.target.value)}
-                  className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
-                />
-              ) : (
-                <>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 pt-2 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+              <div className="flex items-center gap-2">
+                <Calendar className="h-4 w-4 text-slate-400 shrink-0 hidden sm:block" />
+                {dateMode === "exact" ? (
                   <input
                     type="date"
-                    value={filters.from}
-                    onChange={(e) => setFilter("from", e.target.value)}
-                    aria-label="From date"
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
+                    value={filters.date}
+                    onChange={(e) => setFilter("date", e.target.value)}
+                    className="w-full sm:w-auto rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
                   />
-                  <span className="text-xs text-slate-400">to</span>
-                  <input
-                    type="date"
-                    value={filters.to}
-                    onChange={(e) => setFilter("to", e.target.value)}
-                    aria-label="To date"
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
-                  />
-                </>
-              )}
+                ) : (
+                  <div className="grid grid-cols-[1fr_auto_1fr] sm:flex items-center gap-1.5 w-full sm:w-auto">
+                    <input
+                      type="date"
+                      value={filters.from}
+                      onChange={(e) => setFilter("from", e.target.value)}
+                      aria-label="From date"
+                      className="w-full sm:w-auto min-w-0 rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
+                    />
+                    <span className="text-xs text-slate-400 text-center">to</span>
+                    <input
+                      type="date"
+                      value={filters.to}
+                      onChange={(e) => setFilter("to", e.target.value)}
+                      aria-label="To date"
+                      className="w-full sm:w-auto min-w-0 rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                )}
+              </div>
 
-              <div className="flex items-center gap-1.5 ml-1">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {[
                   ["today", "Today"],
                   ["week", "Last 7d"],
@@ -536,7 +538,7 @@ export default function MaterialsPage() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Clear filters</span>
@@ -597,53 +599,33 @@ export default function MaterialsPage() {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Material</th>
-                  <th className="px-4 py-3">Supplier</th>
-                  <th className="px-4 py-3 text-right">Quantity</th>
-                  <th className="px-4 py-3 text-right">Unit Price</th>
-                  <th className="px-4 py-3 text-right">Amount</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Note</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filteredEntries.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-slate-50/80">
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-600">
-                      {formatDate(entry.date)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="font-medium text-slate-900">
+          <>
+            {/* Mobile Card List (< md) */}
+            <div className="md:hidden divide-y divide-slate-100">
+              {filteredEntries.map((entry) => (
+                <div key={entry.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-900 truncate">
                         {entry.material_name}
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${getCategoryBadgeClass(entry.category_name)}`}
+                        >
+                          {entry.category_name}
+                        </span>
+                        <span className="text-xs text-slate-400">
+                          {formatDate(entry.date)}
+                        </span>
                       </div>
-                      <span
-                        className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${getCategoryBadgeClass(entry.category_name)}`}
-                      >
-                        {entry.category_name}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-slate-600">
-                      {entry.supplier_name || (
-                        <span className="text-slate-400">Direct</span>
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-slate-800">
-                      {formatQty(entry.quantity, entry.unit_short)}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right text-slate-600">
-                      {inr(entry.unit_price)}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-slate-900">
-                      {inr(entry.amount)}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3">
-                      <div className="relative inline-block">
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <p className="text-base font-bold text-slate-900">
+                        {inr(entry.amount)}
+                      </p>
+                      <div className="relative inline-block mt-1">
                         <MaterialStatusBadge status={entry.status} />
                         <select
                           aria-label={`Status for ${entry.material_name}`}
@@ -653,7 +635,6 @@ export default function MaterialsPage() {
                             handleInlineStatusChange(entry, e.target.value)
                           }
                           className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-                          title="Click to change status"
                         >
                           {ENTRY_STATUSES.map((s) => (
                             <option key={s.value} value={s.value}>
@@ -662,60 +643,200 @@ export default function MaterialsPage() {
                           ))}
                         </select>
                       </div>
-                    </td>
-                    <td className="px-4 py-3 text-xs text-slate-500 max-w-[180px] truncate" title={entry.note || ""}>
-                      {entry.note || "—"}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right">
-                      {confirmDeleteId === entry.id ? (
-                        <div className="inline-flex items-center gap-1.5 text-xs">
-                          <span className="text-slate-600">Delete?</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs">
+                    <div>
+                      <span className="text-slate-400 block">Qty × Rate</span>
+                      <span className="font-medium text-slate-800">
+                        {formatQty(entry.quantity, entry.unit_short)} × {inr(entry.unit_price)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 block">Supplier</span>
+                      <span className="font-medium text-slate-800 truncate block">
+                        {entry.supplier_name || "Direct"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {entry.note && (
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      Note: {entry.note}
+                    </p>
+                  )}
+
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    {confirmDeleteId === entry.id ? (
+                      <div className="flex items-center gap-2 text-xs w-full justify-between bg-rose-50 rounded-lg px-3 py-1.5">
+                        <span className="font-medium text-rose-700">Delete this entry?</span>
+                        <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleDeleteEntry(entry.id)}
-                            className="rounded bg-rose-600 px-2 py-1 font-medium text-white hover:bg-rose-700"
+                            className="rounded bg-rose-600 px-2.5 py-1 font-medium text-white"
                           >
                             Yes
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="rounded border border-slate-300 bg-white px-2 py-1 font-medium text-slate-700 hover:bg-slate-50"
+                            className="rounded border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700"
                           >
                             No
                           </button>
                         </div>
-                      ) : (
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingEntry(entry);
-                              setEntryModalOpen(true);
-                            }}
-                            title="Edit entry"
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-                          >
-                            <Pencil className="h-3 w-3" />
-                            <span>Edit</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setConfirmDeleteId(entry.id)}
-                            title="Delete entry"
-                            className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-white px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
-                          >
-                            <Trash2 className="h-3 w-3" />
-                            <span>Delete</span>
-                          </button>
-                        </div>
-                      )}
-                    </td>
+                      </div>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingEntry(entry);
+                            setEntryModalOpen(true);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(entry.id)}
+                          className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet & Desktop Table (md+) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                  <tr>
+                    <th className="px-4 py-3">Date</th>
+                    <th className="px-4 py-3">Material</th>
+                    <th className="px-4 py-3">Supplier</th>
+                    <th className="px-4 py-3 text-right">Quantity</th>
+                    <th className="px-4 py-3 text-right">Unit Price</th>
+                    <th className="px-4 py-3 text-right">Amount</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3 hidden xl:table-cell">Note</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredEntries.map((entry) => (
+                    <tr key={entry.id} className="hover:bg-slate-50/80">
+                      <td className="whitespace-nowrap px-4 py-3 text-slate-600">
+                        {formatDate(entry.date)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-slate-900">
+                          {entry.material_name}
+                        </div>
+                        <span
+                          className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${getCategoryBadgeClass(entry.category_name)}`}
+                        >
+                          {entry.category_name}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-slate-600">
+                        {entry.supplier_name || (
+                          <span className="text-slate-400">Direct</span>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-slate-800">
+                        {formatQty(entry.quantity, entry.unit_short)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right text-slate-600">
+                        {inr(entry.unit_price)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right font-semibold text-slate-900">
+                        {inr(entry.amount)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3">
+                        <div className="relative inline-block">
+                          <MaterialStatusBadge status={entry.status} />
+                          <select
+                            aria-label={`Status for ${entry.material_name}`}
+                            value={entry.status}
+                            disabled={updatingStatusId === entry.id}
+                            onChange={(e) =>
+                              handleInlineStatusChange(entry, e.target.value)
+                            }
+                            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                            title="Click to change status"
+                          >
+                            {ENTRY_STATUSES.map((s) => (
+                              <option key={s.value} value={s.value}>
+                                {s.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </td>
+                      <td className="hidden xl:table-cell px-4 py-3 text-xs text-slate-500 max-w-[180px] truncate" title={entry.note || ""}>
+                        {entry.note || "—"}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right">
+                        {confirmDeleteId === entry.id ? (
+                          <div className="inline-flex items-center gap-1.5 text-xs">
+                            <span className="text-slate-600">Delete?</span>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteEntry(entry.id)}
+                              className="rounded bg-rose-600 px-2 py-1 font-medium text-white hover:bg-rose-700"
+                            >
+                              Yes
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="rounded border border-slate-300 bg-white px-2 py-1 font-medium text-slate-700 hover:bg-slate-50"
+                            >
+                              No
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingEntry(entry);
+                                setEntryModalOpen(true);
+                              }}
+                              title="Edit entry"
+                              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                            >
+                              <Pencil className="h-3 w-3" />
+                              <span>Edit</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(entry.id)}
+                              title="Delete entry"
+                              className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-white px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                              <span>Delete</span>
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

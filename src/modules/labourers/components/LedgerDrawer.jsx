@@ -23,11 +23,13 @@ export default function LedgerDrawer({ isOpen, onClose, ledger, loading, error }
         className="fixed inset-0 bg-slate-900/50 transition-opacity"
       />
 
-      <div className="relative z-10 flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900">
-              {ledger?.worker?.labourer_name || "Worker Ledger"}
+      <div className="relative z-10 flex h-full w-full sm:max-w-xl flex-col bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4">
+          <div className="min-w-0 pr-2">
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900 truncate">
+              {typeof ledger?.worker === "string"
+                ? ledger.worker
+                : ledger?.worker?.labourer_name || "Worker Ledger"}
             </h2>
             {ledger?.worker?.department_name && (
               <p className="text-xs text-slate-500">{ledger.worker.department_name}</p>
@@ -36,36 +38,36 @@ export default function LedgerDrawer({ isOpen, onClose, ledger, loading, error }
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 shrink-0"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {ledger && (
-          <div className="grid grid-cols-3 gap-2 border-b border-slate-200 bg-slate-50 px-6 py-3 text-center">
+          <div className="grid grid-cols-3 gap-2 border-b border-slate-200 bg-slate-50 px-4 sm:px-6 py-3 text-center">
             <div>
               <p className="text-[11px] text-slate-500">Earned</p>
-              <p className="text-sm font-semibold text-emerald-700">
+              <p className="text-xs sm:text-sm font-semibold text-emerald-700">
                 {inr(ledger.earned_total)}
               </p>
             </div>
             <div>
               <p className="text-[11px] text-slate-500">Paid</p>
-              <p className="text-sm font-semibold text-rose-700">
+              <p className="text-xs sm:text-sm font-semibold text-rose-700">
                 {inr(ledger.paid_total)}
               </p>
             </div>
             <div>
               <p className="text-[11px] text-slate-500">Balance</p>
-              <p className="text-sm font-semibold text-slate-900">
+              <p className="text-xs sm:text-sm font-semibold text-slate-900">
                 {inr(ledger.balance)}
               </p>
             </div>
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {loading ? (
             <div className="py-12 text-center text-sm text-slate-500">
               Loading ledger...

@@ -28,10 +28,10 @@ export default function CreateProjectModal({ isOpen = true, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="w-full max-w-2xl rounded-xl bg-white shadow-xl border border-slate-200 max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-          <h2 className="text-lg font-semibold text-slate-900">Create Project</h2>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 p-0 sm:p-4">
+      <div className="w-full sm:max-w-2xl rounded-t-2xl sm:rounded-xl bg-white shadow-xl border border-slate-200 max-h-[92dvh] flex flex-col">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
+          <h2 className="text-base sm:text-lg font-semibold text-slate-900">Create Project</h2>
           <button
             type="button"
             onClick={onClose}
@@ -42,7 +42,7 @@ export default function CreateProjectModal({ isOpen = true, onClose }) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4">
           <fieldset disabled={saving} className="space-y-4 disabled:opacity-60">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>

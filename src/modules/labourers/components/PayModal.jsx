@@ -52,11 +52,11 @@ export default function PayModal({ isOpen, onClose, worker, onSubmit }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white shadow-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 p-0 sm:p-4">
+      <div className="w-full sm:max-w-md rounded-t-2xl sm:rounded-xl bg-white shadow-xl border border-slate-200 max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="flex items-start justify-between border-b border-slate-200 px-4 sm:px-6 py-3.5 sm:py-4 shrink-0">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900">
               Pay {worker.labourer_name}
             </h2>
             <p className="text-xs text-slate-500">{worker.department_name}</p>
@@ -70,22 +70,22 @@ export default function PayModal({ isOpen, onClose, worker, onSubmit }) {
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 bg-slate-50 px-6 py-3 border-b border-slate-200 text-center">
+        <div className="grid grid-cols-3 gap-2 bg-slate-50 px-4 sm:px-6 py-3 border-b border-slate-200 text-center shrink-0">
           <div>
             <p className="text-[11px] text-slate-500">Earned</p>
-            <p className="text-sm font-semibold text-slate-900">{inr(earned)}</p>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">{inr(earned)}</p>
           </div>
           <div>
             <p className="text-[11px] text-slate-500">Paid so far</p>
-            <p className="text-sm font-semibold text-slate-900">{inr(paidSoFar)}</p>
+            <p className="text-xs sm:text-sm font-semibold text-slate-900">{inr(paidSoFar)}</p>
           </div>
           <div>
             <p className="text-[11px] text-slate-500">Balance due</p>
-            <p className="text-sm font-semibold text-rose-600">{inr(balance)}</p>
+            <p className="text-xs sm:text-sm font-semibold text-rose-600">{inr(balance)}</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-sm font-medium text-slate-700">
@@ -144,7 +144,7 @@ export default function PayModal({ isOpen, onClose, worker, onSubmit }) {
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">
                 Date

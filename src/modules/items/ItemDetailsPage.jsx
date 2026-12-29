@@ -95,8 +95,8 @@ export default function ItemDetailsPage() {
 
   return (
     <div className="flex h-full w-full overflow-hidden bg-slate-50">
-      {/* Left Item-List Panel (matching Screenshot 5) */}
-      <aside className="w-64 sm:w-72 bg-white border-r border-slate-200 flex flex-col shrink-0">
+      {/* Left Item-List Panel (visible on lg+ screens so mobile/tablet gets full width) */}
+      <aside className="hidden lg:flex w-64 xl:w-72 bg-white border-r border-slate-200 flex-col shrink-0">
         {/* Search Input in Left Panel */}
         <div className="p-3 border-b border-slate-100">
           <div className="relative">
@@ -208,8 +208,8 @@ export default function ItemDetailsPage() {
           </div>
         </div>
 
-        {/* Tab Navigation (Matching Screenshot 5) */}
-        <div className="flex border-b border-slate-200 space-x-6 text-xs font-semibold">
+        {/* Tab Navigation */}
+        <div className="flex border-b border-slate-200 space-x-5 sm:space-x-6 text-xs font-semibold overflow-x-auto no-scrollbar whitespace-nowrap">
           {[
             { id: 'details', label: 'Item Details' },
             { id: 'stock', label: 'Stock Details' },
@@ -367,7 +367,8 @@ export default function ItemDetailsPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs whitespace-nowrap">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                   <tr>
                     <th className="py-3 px-4">Date</th>
@@ -399,6 +400,7 @@ export default function ItemDetailsPage() {
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}
@@ -412,7 +414,8 @@ export default function ItemDetailsPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs whitespace-nowrap">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                   <tr>
                     <th className="py-3 px-4">Date</th>
@@ -443,6 +446,7 @@ export default function ItemDetailsPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}
@@ -456,7 +460,8 @@ export default function ItemDetailsPage() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs whitespace-nowrap">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
                   <tr>
                     <th className="py-3 px-4">Customer Name</th>
@@ -482,6 +487,7 @@ export default function ItemDetailsPage() {
                   )}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}
