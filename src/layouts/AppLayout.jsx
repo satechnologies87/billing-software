@@ -30,7 +30,7 @@ export default function AppLayout() {
               <span className="font-semibold text-sm">My Billing App</span>
             </div>
           </div>
-          <div className="text-xs text-slate-400 font-mono">9961292492</div>
+          <div className="text-xs text-slate-400">Construction Billing</div>
         </header>
 
         {/* Dynamic page content */}

@@ -1,28 +1,30 @@
+
 import api from "./api";
 
 export const loginUser = async (credentials) => {
+    try {
+        const response = await api.post(
+            "accounts/login/",
+            credentials
+        );
 
-    const response = await api.post(
-        "accounts/login/",
-        credentials
-    );
+        sessionStorage.setItem("access", response.data.access);
+        sessionStorage.setItem("refresh", response.data.refresh);
+        sessionStorage.setItem(
+            "user",
+            JSON.stringify(response.data.user)
+        );
 
-    sessionStorage.setItem(
-        "access",
-        response.data.access
-    );
+        return response.data;
 
-    sessionStorage.setItem(
-        "refresh",
-        response.data.refresh
-    );
+    } catch (error) {
+        console.error(
+            "Login error:",
+            error.response?.data || error.message
+        );
 
-    sessionStorage.setItem(
-        "user",
-        JSON.stringify(response.data.user)
-    );
-
-    return response.data;
+        throw error;
+    }
 };
 
 export const logoutUser = () => {

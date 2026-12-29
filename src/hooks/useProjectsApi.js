@@ -30,13 +30,25 @@ export function useProjectsApi() {
     if (files && files.length > 0) {
       try {
         await adminApi.uploadProjectImages(project.id, files);
+        await reload();
       } catch {
         return { project, imagesFailed: true };
       }
     }
 
     return { project, imagesFailed: false };
+  }, [reload]);
+
+  const update = useCallback(async (id, form) => {
+    const updated = await adminApi.updateProject(id, form);
+    setProjects((prev) => prev.map((p) => (String(p.id) === String(id) ? updated : p)));
+    return updated;
   }, []);
 
-  return { projects, loading, error, reload, create };
+  const remove = useCallback(async (id) => {
+    await adminApi.deleteProject(id);
+    setProjects((prev) => prev.filter((p) => String(p.id) !== String(id)));
+  }, []);
+
+  return { projects, loading, error, reload, create, update, remove };
 }
